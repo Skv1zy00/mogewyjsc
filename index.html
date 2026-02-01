@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wypuść Oskara na dwór!</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-color-dark: #0b0c2a;
+  --text-color-dark: #ffffff;
+  --container-bg-dark: rgba(40, 40, 60, 0.95);
+  --container-text-dark: #dddddd;
+  --highlight-color-dark: #00a2ff;
+  --star-color-dark: #ffffff;
+
+  --bg-color-light: #e0f7ff;
+  --text-color-light: #222222;
+  --container-bg-light: rgba(255, 255, 255, 0.95);
+  --container-text-light: #222222;
+  --highlight-color-light: #09ff00;
+  --star-color-light: #444444;
+}
+
+* { box-sizing: border-box; transition: all 0.5s ease; }
+
+body {
+  margin: 0;
+  font-family: 'Roboto', sans-serif;
+  overflow: hidden;
+}
+
+body.dark {
+  background: var(--bg-color-dark);
+  color: var(--text-color-dark);
+}
+
+body.dark .container {
+  background: var(--container-bg-dark);
+  color: var(--container-text-dark);
+}
+
+body.dark h1 {
+  color: var(--highlight-color-dark);
+}
+
+body.dark .highlight {
+  color: var(--highlight-color-dark);
+}
+
+body.light {
+  background: var(--bg-color-light);
+  color: var(--text-color-light);
+}
+
+body.light .container {
+  background: var(--container-bg-light);
+  color: var(--container-text-light);
+}
+
+body.light h1 {
+  color: var(--highlight-color-light);
+}
+
+body.light .highlight {
+  color: var(--highlight-color-light);
+}
+
+.container {
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  text-align: center;
+  max-width: 600px;
+  margin: 50px auto;
+  position: relative;
+  z-index: 10;
+}
+
+h1 {
+  font-family: 'Pacifico', cursive;
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  animation: bounce 1s infinite alternate;
+}
+
+@keyframes bounce { 0% { transform: translateY(0); } 100% { transform: translateY(-10px); } }
+
+ul { text-align: left; padding-left: 20px; }
+
+li {
+  margin: 15px 0; font-size: 1.2rem; position: relative; padding-left: 35px;
+}
+li::before { position: absolute; left: 0; font-size: 1.5rem; }
+li:nth-child(1)::before { content: "🌞"; }
+li:nth-child(2)::before { content: "🏃"; }
+li:nth-child(3)::before { content: "😎"; }
+li:nth-child(4)::before { content: "☀️"; }
+li:nth-child(5)::before { content: "🎉"; }
+li:nth-child(6)::before { content: "👌"; }
+li:nth-child(7)::before { content: "🤩"; }
+li:nth-child(8)::before { content: "🤗"; }
+
+.switch { position: absolute; top: 20px; right: 20px; display: flex; align-items: center; cursor: pointer; user-select: none; z-index: 20;}
+.switch input { display: none; }
+.slider {
+  width: 50px; height: 25px; background: #ccc; border-radius: 25px; position: relative; transition: background 0.3s;
+}
+.slider::before {
+  content: ""; position: absolute; width: 21px; height: 21px; background: white; border-radius: 50%;
+  top: 2px; left: 2px; transition: transform 0.3s;
+}
+input:checked + .slider { background: var(--highlight-color-dark); }
+input:checked + .slider::before { transform: translateX(25px); }
+
+/* Canvas tło */
+#bgCanvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  z-index: 0;
+}
+
+/* Podpis */
+#signature {
+  position: fixed;
+  bottom: 10px;
+  right: 15px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 0.9rem;
+  opacity: 0.7;
+  z-index: 20;
+  animation: pulse 2s infinite alternate;
+}
+
+@keyframes pulse {
+  0% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+  100% { opacity: 0.5; transform: scale(1); }
+}
+</style>
+</head>
+<body class="dark">
+
+<canvas id="bgCanvas"></canvas>
+
+<label class="switch">
+<input type="checkbox" id="themeToggle">
+<span class="slider"></span>
+</label>
+
+<div class="container">
+<h1>Wypuść Oskara na dwór!</h1>
+<ul>
+  <li>Świeże powietrze sprawia, że <span class="highlight">Oskar staje się super produktywny</span>.</li>
+  <li>Ruch na dworze to idealny sposób na <span class="highlight">zdrowe ciało i głowę</span>.</li>
+  <li>Spotkania z przyjaciółmi poprawiają <span class="highlight">nastrój i kreatywność</span>.</li>
+  <li>Promienie słońca dodają <span class="highlight">energii i witaminy D</span> (super dla mózgu!).</li>
+  <li>Wypuszczenie Oskara = <span class="highlight">mniej nudnych argumentów w domu</span>.</li>
+  <li>Będę <span class="highlight">nie daleko domu</span>, więc zawsze mogę szybko przyjść pomóc.</li>
+  <li>Będę <span class="highlight">cały czas pod kontaktem</span> – zawsze można do mnie zadzwonić.</li>
+  <li>Nie będę <span class="highlight"> długo na dworze</span> – krótka i bezpieczna przerwa na świeżym powietrzu.</li>
+</ul>
+
+</div>
+
+<div id="signature">MADE BY OSKAR KAMOCKI</div>
+
+<script>
+const toggle = document.getElementById('themeToggle');
+toggle.addEventListener('change', ()=>{
+  if(toggle.checked){
+    document.body.classList.add('light');
+    document.body.classList.remove('dark');
+  } else {
+    document.body.classList.add('dark');
+    document.body.classList.remove('light');
+  }
+});
+
+// --- Animowane gwiazdki reagujące na mysz ---
+const canvas = document.getElementById('bgCanvas');
+const ctx = canvas.getContext('2d');
+let w = canvas.width = window.innerWidth;
+let h = canvas.height = window.innerHeight;
+
+window.addEventListener('resize', ()=>{
+  w = canvas.width = window.innerWidth;
+  h = canvas.height = window.innerHeight;
+});
+
+const stars = [];
+const numStars = 200;
+const mouse = { x: w/2, y: h/2 };
+
+window.addEventListener('mousemove', e=>{
+  mouse.x = e.clientX;
+  mouse.y = e.clientY;
+});
+
+function randomColor() {
+  return document.body.classList.contains('light') 
+    ? getComputedStyle(document.body).getPropertyValue('--star-color-light').trim() 
+    : getComputedStyle(document.body).getPropertyValue('--star-color-dark').trim();
+}
+
+for(let i=0;i<numStars;i++){
+  stars.push({
+    x: Math.random()*w,
+    y: Math.random()*h,
+    radius: Math.random()*2 + 1,
+    speed: Math.random()*0.5 + 0.2,
+    color: randomColor()
+  });
+}
+
+function animateStars(){
+  ctx.clearRect(0,0,w,h);
+  stars.forEach(star=>{
+    // delikatny ruch w kierunku myszy
+    let dx = (mouse.x - star.x) * 0.0005;
+    let dy = (mouse.y - star.y) * 0.0005;
+    star.x += dx;
+    star.y += star.speed + dy;
+    if(star.y > h) star.y = 0;
+    if(star.x > w) star.x = 0;
+    if(star.x < 0) star.x = w;
+    ctx.beginPath();
+    ctx.arc(star.x, star.y, star.radius, 0, Math.PI*2);
+    ctx.fillStyle = star.color;
+    ctx.fill();
+  });
+  requestAnimationFrame(animateStars);
+}
+
+animateStars();
+
+toggle.addEventListener('change', ()=>{
+  stars.forEach(star=> star.color = randomColor());
+});
+</script>
+</body>
+</html>
